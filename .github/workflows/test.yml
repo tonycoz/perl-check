@@ -17,19 +17,16 @@ jobs:
         fail-fast: false
         matrix:
             llvm:
-                - "18"
-                - "19"
-                - "20"
                 - "21"
                 - "22"
                 - "23"
-                - "24"
+                # - "24" broken for now https://github.com/llvm/llvm-project/issues/238815
     steps:
       - name: install package dependencies cached
         uses: awalsh128/cache-apt-pkgs-action@v1.6.3
         with:
-          packages: build-essential perl
-          version: 1.2
+          packages: build-essential perl libcurl4-openssl-dev curl
+          version: llvm2
       - name: install llvm
         uses: ZhongRuoyu/setup-llvm@v0
         with:
