@@ -6,6 +6,7 @@
 #include "PerlClearSetpvsCheck.h"
 #include "PerlUnsafeNewsvpvCheck.h"
 #include "PerlFreeSvCheck.h"
+#include "PerlMacroCall.h"
 #include "clang-tidy/ClangTidy.h"
 #include "clang-tidy/ClangTidyModule.h"
 #if LLVM_VERSION_MAJOR < 22
@@ -146,6 +147,62 @@ public:
             return std::make_unique<PerlFreeSvCheck>(
                 Name, Context);
           });
+      CheckFactories.registerCheckFactory
+        (
+         "perl-call-func-newx",
+         [](llvm::StringRef Name, ClangTidyContext *Context) {
+           return std::make_unique<PerlMacroCall>
+             (Name, Context, "Perl_safesysmalloc", "Newx");
+         });
+      CheckFactories.registerCheckFactory
+        (
+         "perl-call-func-newxz",
+         [](llvm::StringRef Name, ClangTidyContext *Context) {
+           return std::make_unique<PerlMacroCall>
+             (Name, Context, "Perl_safesyscalloc", "Newx");
+         });
+      CheckFactories.registerCheckFactory
+        (
+         "perl-call-func-move",
+         [](llvm::StringRef Name, ClangTidyContext *Context) {
+           return std::make_unique<PerlMacroCall>
+             (Name, Context, "memmove", "Move");
+         });
+      CheckFactories.registerCheckFactory
+        (
+         "perl-call-func-moved",
+         [](llvm::StringRef Name, ClangTidyContext *Context) {
+           return std::make_unique<PerlMacroCall>
+             (Name, Context, "memmove", "MoveD");
+         });
+      CheckFactories.registerCheckFactory
+        (
+         "perl-call-func-copy",
+         [](llvm::StringRef Name, ClangTidyContext *Context) {
+           return std::make_unique<PerlMacroCall>
+             (Name, Context, "memcpy", "Copy");
+         });
+      CheckFactories.registerCheckFactory
+        (
+         "perl-call-func-copyd",
+         [](llvm::StringRef Name, ClangTidyContext *Context) {
+           return std::make_unique<PerlMacroCall>
+             (Name, Context, "memcpy", "CopyD");
+         });
+      CheckFactories.registerCheckFactory
+        (
+         "perl-call-func-zero",
+         [](llvm::StringRef Name, ClangTidyContext *Context) {
+           return std::make_unique<PerlMacroCall>
+             (Name, Context, "memset", "Zero");
+         });
+      CheckFactories.registerCheckFactory
+        (
+         "perl-call-func-zerod",
+         [](llvm::StringRef Name, ClangTidyContext *Context) {
+           return std::make_unique<PerlMacroCall>
+             (Name, Context, "memset", "ZeroD");
+         });
     }
 };
 
