@@ -1,0 +1,3 @@
+perl-macro-callfunc-newx.c:11:3: warning: Call to xvariant_under_utf8_count() likely expanded twice in Newx() expansion [perl-macro-callfunc-newx]
+   11 |   Newx(dst, plen + xvariant_under_utf8_count(src, src+plen)+1, U8);
+      |   ^

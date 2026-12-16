@@ -1,0 +1,3 @@
+perl-macro-callfunc-copy.c:11:3: warning: Call to strlen() likely expanded twice in Copy() expansion [perl-macro-callfunc-copy]
+   11 |   Copy(a, b, strlen(a), char);
+      |   ^

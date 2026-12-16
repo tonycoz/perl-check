@@ -1,0 +1,3 @@
+perl-macro-callfunc-copyd.c:11:8: warning: Call to strlen() likely expanded twice in CopyD() expansion [perl-macro-callfunc-copyd]
+   11 |   *p = CopyD(a, b, strlen(a), char);
+      |        ^

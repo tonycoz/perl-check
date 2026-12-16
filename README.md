@@ -142,6 +142,9 @@ calculates the length automatically.
 Also, complains if a literal has been supplied and the supplied length
 is too large.
 
+The hv_fetch() check does not generate a FIX-IT, I think due to the
+horror that is hv_common().
+
 * `perl-undef-sv_setsv`
 
 Complain about using `sv_setsv(sv, &PL_sv_undef)` since
@@ -192,6 +195,25 @@ Check for calls to `Safefree(sv)` where `sv` is a pointer to `SV`,
 `AV`, `HV`, `CV`, `GV` or `IO`.
 
 This check currently requires clang 22 or later.
+
+* `perl-macro-callfunc-newx`
+* `perl-macro-callfunc-newxz`
+* `perl-macro-callfunc-move`
+* `perl-macro-callfunc-moved`
+* `perl-macro-callfunc-copy`
+* `perl-macro-callfunc-copyd`
+* `perl-macro-callfunc-zero`
+* `perl-macro-callfunc-zerod`
+
+Complains if a parameter to these functions involves a function call.
+This may be a performance smell, since these macros typically evaluate
+their arguments multiple times checking memory wrapping, amongst other
+errors.
+
+Does not trigger on calls to function names starting with `__` (two
+underscores), since these maybe implementation defined macros or calls
+from the implementation.  In particular calls to `__assert_fail` with
+glibc.
 
 # FixIts
 

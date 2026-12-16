@@ -28,6 +28,7 @@ add_library(perl-check MODULE
   PerlClearSetpvsCheck.cpp
   PerlUnsafeNewsvpvCheck.cpp
   PerlFreeSvCheck.cpp
+  PerlMacroCall.cpp
   )
 target_include_directories(perl-check PRIVATE ${CLANG_INCLUDE_DIRS})
 target_link_libraries(perl-check PRIVATE clang-tidy)

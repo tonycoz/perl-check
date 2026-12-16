@@ -1,0 +1,3 @@
+perl-macro-callfunc-move.c:11:3: warning: Call to strlen() likely expanded twice in Move() expansion [perl-macro-callfunc-move]
+   11 |   Move(a, b, strlen(a), char);
+      |   ^

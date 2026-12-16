@@ -1,0 +1,3 @@
+perl-macro-callfunc-zero.c:11:3: warning: Call to strlen() likely expanded twice in Zero() expansion [perl-macro-callfunc-zero]
+   11 |   Zero(b, strlen(a), char);
+      |   ^
