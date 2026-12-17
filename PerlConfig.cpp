@@ -5,19 +5,24 @@
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/FileUtilities.h"
 #include "llvm/Support/Program.h"
+#include <filesystem>
 
 using namespace llvm;
+namespace sfs = std::filesystem;
 
-[[nodiscard]] static bool is_file(const char *path)
-{
-  using namespace llvm::sys::fs;
-  file_status st;
-  if (!status(path, st)) {
-    return is_regular_file(st);
+// search up the tree to see if we're in a perl source tree
+[[nodiscard]] static std::optional<sfs::path>
+find_perl_source() {
+  auto work = sfs::current_path();
+
+  while (work.has_relative_path()) {
+    if (sfs::exists(work / "perl.c") && sfs::exists(work / "perl")) {
+      return work;
+    }
+    work = work.parent_path();
   }
-  else {
-    return false;
-  }
+
+  return {};
 }
 
 template <typename T>
@@ -70,19 +75,22 @@ PerlConfig::PerlConfig(clang::tidy::ClangTidyCheck::OptionsView &Options) {
   else {
     UseMultiplicity = false;
     auto perl = Options.getLocalOrGlobal("PerlBin");
-    std::string work;
+    std::string work_perl, work;
     StringRef args[3];
     size_t count = 1;
     if (!perl) {
-      if (is_file("perl")) {
-        perl = { "./perl" };
-        args[1] = "-Ilib";
+      auto source_perl = find_perl_source();
+      if (source_perl) {
+        work_perl = ( *source_perl / "perl" ).string();
+        perl = { work_perl };
+        work = "-I" + (*source_perl / "lib").string();
+        args[1] = work;
         ++count;
       }
       else {
         auto found = llvm::sys::findProgramByName("perl");
         if (found) {
-          work = *found;
+          work_perl = *found;
           perl = { static_cast<llvm::StringRef>(work) };
         }
       }

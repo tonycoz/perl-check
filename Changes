@@ -1,3 +1,8 @@
+- re-work looking for a perl source tree to search up the path
+  This wouldn't find the built perl if run on a file in a
+  subdirectory.
+  https://github.com/tonycoz/perl-check/issues/12
+
 1.0.1 - 6 December 2026
 
 - don't include ClangTidyModuleRegistry.h with LLVM 22 or later
