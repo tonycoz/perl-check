@@ -1,11 +1,15 @@
-#configure_file("${CMake_SOURCE_DIR}/.clang-format" ".clang-format" COPYONLY)
+find_package(PerlLibs)
 
 function(add_run_clang_tidy_test check_name)
   add_test(NAME "RunClangTidy.${check_name}" COMMAND ${CMAKE_COMMAND}
     "-DCLANG_TIDY_COMMAND=$<TARGET_FILE:clang-tidy>"
     "-DCLANG_TIDY_MODULE=$<TARGET_FILE:perl-check>"
     "-DCHECK_NAME=${check_name}"
+    "-DCLANG_TIDY_CONFIG={\"CheckOptions\":{\"PerlBin\":\"${PERL_EXECUTABLE}\"}}"
+    "-DCLANG_TIDY_OPTIONS=-I${PERL_INCLUDE_DIRS} ${PERL_EXTRA_C_FLAGS}"
     "-DRunClangTidy_BINARY_DIR=${CMAKE_CURRENT_BINARY_DIR}"
+    "-DPERL_EXECUTABLE=${PERL_EXECUTABLE}"
+    "-DPERL_INCLUDE_PATH=${PERL_INCLUDE_PATH}"
     -P "${CMAKE_CURRENT_SOURCE_DIR}/RunClangTidy.cmake"
     )
 endfunction()

@@ -139,6 +139,9 @@ If any of the corresponding API macros is called with a string literal
 and the length of that literal, suggest the corresponding API that
 calculates the length automatically.
 
+Also, complains if a literal has been supplied and the supplied length
+is too large.
+
 * `perl-undef-sv_setsv`
 
 Complain about using `sv_setsv(sv, &PL_sv_undef)` since

@@ -1,10 +1,8 @@
-#include "perlsim.h"
+#include "EXTERN.h"
+#include "perl.h"
 
-extern void Perl_sv_catpvn_flags(pTHX_ SV *sv, const char *s, size_t len, int flags);
-#define sv_catpvn_nomg(sv, s, len) \
-  Perl_sv_catpvn_flags(aTHX_ sv, s, len, 0)
-#define sv_catpvs_nomg(sv, s) \
-  Perl_sv_catpvn_flags(aTHX_ sv, s "", sizeof(s "")-1, 0)
+extern char buf[];
+extern size_t buflen;
 
 void foo(pTHX_ SV *sv) {
   sv_catpvn_nomg(sv, "Foo", 3);
@@ -12,6 +10,6 @@ void foo(pTHX_ SV *sv) {
   sv_catpvn_nomg(sv, buf, buflen);
   sv_catpvn_nomg(sv, "foo", 2);
   sv_catpvn_nomg(sv, "foo", 4);
-  sv_catpvn_nomg(sv, WARNbits, WARNbits_size);
+  sv_catpvn_nomg(sv, WARN_ALLstring, WARNsize);
   sv_catpvs_nomg(sv, "foo");
 }

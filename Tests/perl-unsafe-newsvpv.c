@@ -1,8 +1,5 @@
-#include "perlsim.h"
-#include <string.h>
-
-extern SV *Perl_newSVpv(pTHX_ const char *s, size_t len);
-#define newSVpv(s, len) Perl_newSVpv(aTHX_ s, len)
+#include "EXTERN.h"
+#include "perl.h"
 
 extern SV *my_sv;
 extern char *some_str;

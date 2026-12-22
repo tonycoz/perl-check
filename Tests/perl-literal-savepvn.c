@@ -1,10 +1,9 @@
-#include "perlsim.h"
-
-extern char *Perl_savepvn(pTHX_ const char *s, size_t len);
-#define savepvn(s, len) Perl_savepvn(aTHX_ s, len)
-#define savepvs(s) Perl_savepvn(aTHX_ s "", sizeof(s "")-1)
+#include "EXTERN.h"
+#include "perl.h"
 
 extern char *p;
+extern char buf[];
+extern size_t buflen;
 
 void foo(pTHX) {
   p = savepvn("Foo", 3);
@@ -12,6 +11,6 @@ void foo(pTHX) {
   p = savepvn(buf, buflen);
   p = savepvn("foo", 2);
   p = savepvn("foo", 4);
-  p = savepvn(WARNbits, WARNbits_size);
+  p = savepvn(WARN_ALLstring, WARNsize);
   p = savepvs("foo");
 }

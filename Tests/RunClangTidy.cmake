@@ -22,22 +22,35 @@ foreach(header_file IN LISTS header_files)
   endif()
 endforeach()
 
+file(WRITE "${RunClangTidy_BINARY_DIR}/.clang-tidy-${CHECK_NAME}" ${CLANG_TIDY_CONFIG})
+
 set(command
   "${CLANG_TIDY_COMMAND}"
   "--load=${CLANG_TIDY_MODULE}"
   "--checks=-*,${CHECK_NAME}"
   "--fix"
   "--format-style=file"
-  "--header-filter=/${CHECK_NAME}/"
+  "--header-filter=.*"
   "--extra-arg=-I${CMAKE_CURRENT_LIST_DIR}"
-  "--config={'CheckOptions':{'PerlCheckMultiplicity':0}}"
+  "--config-file=${RunClangTidy_BINARY_DIR}/.clang-tidy-${CHECK_NAME}"
+)
+separate_arguments(items UNIX_COMMAND "${CLANG_TIDY_OPTIONS}")
+foreach(item IN LISTS items)
+  LIST(APPEND command "--extra-arg=${item}")
+endforeach()
+list(APPEND command
   ${config_arg}
   "${source_file}"
   --
+)
+set(perl_filter ${PERL_EXECUTABLE} "${CMAKE_CURRENT_LIST_DIR}/strip-notes.pl"
+  ${PERL_INCLUDE_PATH}
   )
+  
 execute_process(
   COMMAND ${command}
   RESULT_VARIABLE result
+  COMMAND ${perl_filter}
   OUTPUT_VARIABLE actual_stdout
   ERROR_VARIABLE actual_stderr
   )
@@ -91,6 +104,9 @@ foreach(header_file IN LISTS header_files)
 endforeach()
 
 if(RunClangTidy_TEST_FAILED)
+  string(APPEND RunClangTidy_TEST_FAILED "\nSTDERR:\n${actual_stderr}\n")
   string(REPLACE ";" " " command_formatted "${command}")
-  message(FATAL_ERROR "Command:\n  ${command_formatted}\n${RunClangTidy_TEST_FAILED}")
+  string(REPLACE ";" " " perl_formatted "${perl_filter}")
+  message(FATAL_ERROR "Command:\n  ${command_formatted}\n perl filter:\n  ${perl_formatted}\n${RunClangTidy_TEST_FAILED}")
+  
 endif()
