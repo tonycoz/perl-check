@@ -19,7 +19,10 @@ void PerlFreeSvCheck::registerMatchers(MatchFinder* Finder)
 {
     Finder->addMatcher(
       callExpr(
-        isExpandedFromMacro("Safefree"),
+        anyOf(
+          isExpandedFromMacro("Safefree"),
+          callee(functionDecl(hasName("free")).bind("free"))
+         ),
          hasArgument(
           0,
           ignoringParenCasts(
@@ -38,13 +41,10 @@ void PerlFreeSvCheck::registerMatchers(MatchFinder* Finder)
 void PerlFreeSvCheck::check(const MatchFinder::MatchResult& Result)
 {
     const auto *matchedCall = Result.Nodes.getNodeAs<CallExpr>("call");
-    //const auto *svExpr = Result.Nodes.getNodeAs<Expr>("sv");
+    const auto *freeNode = Result.Nodes.getNodeAs<FunctionDecl>("free");
 
-    const LangOptions &Opts = getLangOpts();
+    llvm::StringRef name = freeNode ? "free" : "Safefree";
 
-    //auto argString = getArgText(matchedCall, Result, Opts, 0);
-    //std::string repl = llvm::formatv("SvREFCNT_dec({0})", argString(0));
-    //auto hint = FixItHint::CreateReplacement(matchedCall->getSourceRange(), repl);
-    diag(matchedCall->getExprLoc(), "Safefree() of an SV * should use SvREFCNT_dec()");// << hint;
+    diag(matchedCall->getExprLoc(), "%0() of an SV * should use SvREFCNT_dec()") << name;
 }
 

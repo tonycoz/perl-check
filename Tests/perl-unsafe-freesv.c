@@ -1,7 +1,5 @@
-#include "perlsim.h"
-
-#define safesysfree(p) Perl_safesysfree(p)
-#define Safefree(p) safesysfree((void*)(p))
+#include "EXTERN.h"
+#include "perl.h"
 
 void foo(SV *sv, AV *av, HV *hv, IO *io, GV *gv, char *cp, void *vp) {
   Safefree(sv);
@@ -11,4 +9,5 @@ void foo(SV *sv, AV *av, HV *hv, IO *io, GV *gv, char *cp, void *vp) {
   Safefree(io);
   Safefree(cp);
   Safefree(vp);
+  free(sv);
 }

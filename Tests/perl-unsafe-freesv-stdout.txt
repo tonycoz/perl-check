@@ -1,45 +1,18 @@
+perl-unsafe-freesv.c:5:3: warning: Safefree() of an SV * should use SvREFCNT_dec() [perl-unsafe-freesv]
+    5 |   Safefree(sv);
+      |   ^
+perl-unsafe-freesv.c:6:3: warning: Safefree() of an SV * should use SvREFCNT_dec() [perl-unsafe-freesv]
+    6 |   Safefree(av);
+      |   ^
 perl-unsafe-freesv.c:7:3: warning: Safefree() of an SV * should use SvREFCNT_dec() [perl-unsafe-freesv]
-    7 |   Safefree(sv);
+    7 |   Safefree(hv);
       |   ^
-perl-unsafe-freesv.c:4:21: note: expanded from macro 'Safefree'
-    4 | #define Safefree(p) safesysfree((void*)(p))
-      |                     ^
-perl-unsafe-freesv.c:3:24: note: expanded from macro 'safesysfree'
-    3 | #define safesysfree(p) Perl_safesysfree(p)
-      |                        ^
 perl-unsafe-freesv.c:8:3: warning: Safefree() of an SV * should use SvREFCNT_dec() [perl-unsafe-freesv]
-    8 |   Safefree(av);
+    8 |   Safefree(gv);
       |   ^
-perl-unsafe-freesv.c:4:21: note: expanded from macro 'Safefree'
-    4 | #define Safefree(p) safesysfree((void*)(p))
-      |                     ^
-perl-unsafe-freesv.c:3:24: note: expanded from macro 'safesysfree'
-    3 | #define safesysfree(p) Perl_safesysfree(p)
-      |                        ^
 perl-unsafe-freesv.c:9:3: warning: Safefree() of an SV * should use SvREFCNT_dec() [perl-unsafe-freesv]
-    9 |   Safefree(hv);
+    9 |   Safefree(io);
       |   ^
-perl-unsafe-freesv.c:4:21: note: expanded from macro 'Safefree'
-    4 | #define Safefree(p) safesysfree((void*)(p))
-      |                     ^
-perl-unsafe-freesv.c:3:24: note: expanded from macro 'safesysfree'
-    3 | #define safesysfree(p) Perl_safesysfree(p)
-      |                        ^
-perl-unsafe-freesv.c:10:3: warning: Safefree() of an SV * should use SvREFCNT_dec() [perl-unsafe-freesv]
-   10 |   Safefree(gv);
+perl-unsafe-freesv.c:12:3: warning: free() of an SV * should use SvREFCNT_dec() [perl-unsafe-freesv]
+   12 |   free(sv);
       |   ^
-perl-unsafe-freesv.c:4:21: note: expanded from macro 'Safefree'
-    4 | #define Safefree(p) safesysfree((void*)(p))
-      |                     ^
-perl-unsafe-freesv.c:3:24: note: expanded from macro 'safesysfree'
-    3 | #define safesysfree(p) Perl_safesysfree(p)
-      |                        ^
-perl-unsafe-freesv.c:11:3: warning: Safefree() of an SV * should use SvREFCNT_dec() [perl-unsafe-freesv]
-   11 |   Safefree(io);
-      |   ^
-perl-unsafe-freesv.c:4:21: note: expanded from macro 'Safefree'
-    4 | #define Safefree(p) safesysfree((void*)(p))
-      |                     ^
-perl-unsafe-freesv.c:3:24: note: expanded from macro 'safesysfree'
-    3 | #define safesysfree(p) Perl_safesysfree(p)
-      |                        ^
