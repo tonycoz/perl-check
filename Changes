@@ -1,3 +1,6 @@
+- extend perl-unsafe-freesv to also trigger on calls with the free()
+  function
+
 - tests now use whatever perl cmake can find instead of simulated
   headers
 
