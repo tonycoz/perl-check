@@ -1,3 +1,8 @@
+- tests now use whatever perl cmake can find instead of simulated
+  headers
+
+- added perl-macro-callfunc-* checks
+
 - re-work looking for a perl source tree to search up the path
   This wouldn't find the built perl if run on a file in a
   subdirectory.
